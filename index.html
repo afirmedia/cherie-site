@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CHÉRIE — Wigs, made for you</title>
+<meta name="claude:search" content="CHÉRIE is a cinematic wig boutique site. A film walks through the shop to a styling chair, the chair turns, and customers upload a photo to try wigs on themselves, with a wig rail on the side and length, colour, density, lace and cap size options.">
+<meta name="theme-color" content="#211713">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="s-1">
+<header id="nav">
+  <a class="mark" href="#" id="mark">CHÉRIE</a>
+  <button class="skip" id="skip">Skip intro →</button>
+  <button class="bagb" id="bagBtn" aria-label="Open bag"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="badge">0</b></button>
+</header>
+
+<main id="stage">
+  <!-- 1 HERO FILM -->
+  <section class="scene on" id="sc1">
+    <div class="vwrap" id="hwrap"><video id="vh" muted playsinline preload="auto" poster="poster_hero.webp"><source src="hero.mp4" type="video/mp4"></video></div>
+    <div class="hshade"></div>
+    <p class="tagline" id="tag1">Wigs, <em>made for you.</em></p>
+    <p class="welcome" id="welc">Welcome <em>inside.</em></p>
+    <div class="wcap" id="wcap"><span id="wcapEb">The wigs</span><h3 id="wcapName">Bone Straight</h3><button class="cta" id="shopNow">Shop now <span>→</span></button></div>
+    <div class="ready" id="ready">
+      <h2>Are you <em>ready?</em></h2>
+      <button class="cta big" id="enter">Step inside <span>→</span></button>
+    </div>
+    <div class="ctrls"><button id="pause" aria-label="Pause">❚❚</button><button id="snd">Sound off</button></div>
+  </section>
+
+  <!-- 2 TRY-ON STUDIO -->
+  <section class="scene" id="sc2">
+    <div class="vwrap z" id="twrap"><video id="vt" muted playsinline preload="auto" poster="poster_tryon.webp"><source src="tryon.mp4" type="video/mp4"></video></div>
+    <div class="tshade"></div>
+    <p class="seat" id="seat">Take a seat.</p>
+
+    <div class="mirror" id="mirror" hidden>
+      <div class="pframe" id="photo">
+        <img id="uimg" alt="Your photo" draggable="false">
+        <div class="wigbox" id="wigbox"><canvas id="wigc"></canvas></div>
+      </div>
+      <button class="cmp" id="cmp">Hold to compare</button>
+    </div>
+    <p class="mhint" id="mhint" hidden>Drag the wig to fit your hairline</p>
+
+    <div class="sheet" id="ui">
+<aside class="panel left" id="pl">
+      <p class="eb">Your turn</p>
+      <h3>See it on <em>you.</em></h3>
+      <div class="drop" id="drop">
+        <input type="file" id="file" accept="image/*" hidden>
+        <button class="cta" id="up">Upload a photo</button>
+        <p>A clear, front-facing photo works best.<br>It stays on your device — nothing is uploaded.</p>
+      </div>
+      <button class="ghost" id="demo">Or watch our model try them on</button>
+      <div class="adjust" id="adjust" hidden>
+        <label>Size <input type="range" id="rSize" min="60" max="190" value="100"></label>
+        <label>Tilt <input type="range" id="rTilt" min="-25" max="25" value="0"></label>
+        <label>Height <input type="range" id="rY" min="-60" max="60" value="0"></label>
+        <div class="two"><button class="ghost sm" id="reset">Reset fit</button><button class="ghost sm" id="change">Change photo</button></div>
+      </div>
+    </aside>
+
+    <aside class="panel right" id="pr">
+      <p class="eb">The wigs</p>
+      <div class="rail" id="rail"></div>
+      <div class="cfg">
+        <p class="eb">Make it yours</p>
+        <div class="grp"><h4>Length <span id="lenV"></span></h4><div class="chips" id="gLen"></div></div>
+        <div class="grp"><h4>Colour <span id="colV"></span></h4><div class="sw" id="gCol"></div></div>
+        <div class="grp"><h4>Density</h4><div class="chips" id="gDen"></div></div>
+        <div class="grp"><h4>Lace</h4><div class="chips" id="gLace"></div></div>
+        <div class="grp"><h4>Cap size</h4><div class="chips" id="gCap"></div></div>
+        <details class="how"><summary>How to measure your head</summary><p>Use a soft tape. Measure around the head from the front hairline, above the ears, round the nape and back. Compare with the cap sizes above — a quick fitting is always welcome.</p></details>
+        <div class="buy"><div><b id="pName">—</b><small id="pSpec"></small><span class="price">Price TBC</span></div>
+          <button class="cta" id="add">Add to bag</button></div>
+        <a class="ghost wa" id="wa" target="_blank" rel="noopener" hidden>Ask us on WhatsApp</a>
+        <p class="fine">Demo shop — prices, lace and density options are placeholders to edit in main.js.</p>
+      </div>
+    </aside>
+</div>
+  </section>
+</main>
+
+<aside id="cart" aria-hidden="true">
+  <div class="ch"><h3>Your bag</h3><button id="cClose" aria-label="Close">✕</button></div>
+  <div id="cItems" class="ci"></div>
+  <div class="cf"><p id="cNote">Demo checkout — connect your shop to take orders.</p><button class="cta" id="cBuy">Checkout</button></div>
+</aside>
+<div class="toast" id="toast"></div>
+<button class="tap" id="tap" hidden>▶ Tap to play</button>
+<script src="main.js"></script>
+</body>
+</html>
